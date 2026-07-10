@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Matches | HackMeet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Your Best Team Matches</h1>
+        <p>Here are teammates who match your skills and interests.</p>
+        <p> compatibility is calculated using skills, role balance, and experience.</p>
+    </header>
+
+    <div class="matches-container">
+
+        {% if message %}
+            <p>{{ message }}</p>
+        {% endif %}
+
+        {% if error %}
+            <p>{{ error }}</p>
+        {% endif %}
+
+        {% if success %}
+            <p>{{ success }}</p>
+        {% endif %}
+
+        {% if users %}
+
+            {% for item in users %}
+
+            {% set user = item[0] %}
+            {% set score = item[1] %}
+
+            <div class="match-card">
+
+                <h2>{{ user[1] }}</h2>
+
+                <p><strong>College:</strong> {{ user[3] }}</p>
+
+                <p><strong>Year:</strong> {{ user[4] }}</p>
+
+                <p><strong>Skills:</strong> {{ user[5] }}</p>
+
+                <p><strong>Preferred Role:</strong> {{ user[6] }}</p>
+
+                <p><strong>Experience:</strong> {{ user[7] }}</p>
+                <p>
+                <strong>🎯 Team Compatibility:</strong>
+                <span class="match-score">
+                {{ score }}% Match
+                 </span>
+                </p>
+
+                <p><strong>GitHub:</strong> <a href="{{ user[8] }}" target="_blank">{{ user[8] }}</a></p>
+
+                <p><strong>LinkedIn:</strong> <a href="{{ user[9] }}" target="_blank">{{ user[9] }}</a></p>
+
+                <a href="/profile/{{ user[0] }}">
+                    <button type="button">View Profile</button>
+                </a>
+
+                <button type="button" onclick="alert('✅ Connection request sent successfully!')">
+                    Connect
+                </button>
+
+            </div>
+
+            <hr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <h2>No teammates found yet.</h2>
+            <p>Register first to see your matches.</p>
+
+        {% endif %}
+
+        </div>
+
+    <br>
+    <footer>
+
+    <p>© 2026 HackMeet | build Teams . Create ideas . Win Hackathons </p>
+
+</footer>
+
+    <a href="/">
+        <button type="button">Back to Home</button>
+    </a>
+
+</body>
+
+</html>

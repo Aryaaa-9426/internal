@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | HackMeet</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <h1>Team Member Profile</h1>
+
+    <p>View your potential teammate's details.</p>
+
+</header>
+
+<hr>
+
+<section>
+
+    <img src="{{ url_for('static', filename='profile.png') }}" alt="Profile Picture" width="150">
+
+</section>
+
+<hr>
+
+{% if user %}
+
+<section>
+
+    <h2>Personal Information</h2>
+
+    <p><strong>Name:</strong> {{ user[1] }}</p>
+
+    <p><strong>College:</strong> {{ user[3] }}</p>
+
+    <p><strong>Year:</strong> {{ user[4] }}</p>
+
+    <p><strong>Email:</strong> {{ user[2] }}</p>
+
+</section>
+
+<hr>
+
+<section>
+
+    <h2>Skills</h2>
+
+    <p>{{ user[5] }}</p>
+
+</section>
+
+<hr>
+
+<section>
+
+    <h2>Preferred Role</h2>
+
+    <p>{{ user[6] }}</p>
+
+</section>
+
+<hr>
+
+<section>
+
+    <h2>Hackathon Experience</h2>
+
+    <p>{{ user[7] }}</p>
+
+</section>
+
+<hr>
+
+<section>
+
+    <h2>Portfolio</h2>
+
+    <p>
+        <strong>GitHub:</strong>
+        <a href="{{ user[8] }}" target="_blank">{{ user[8] }}</a>
+    </p>
+
+    <p>
+        <strong>LinkedIn:</strong>
+        <a href="{{ user[9] }}" target="_blank">{{ user[9] }}</a>
+    </p>
+
+</section>
+
+<hr>
+
+<section>
+
+    <h2>About Me</h2>
+
+    <p>{{ user[10] }}</p>
+
+</section>
+
+{% endif %}
+
+<hr>
+
+<section>
+
+    <button type="button" onclick="alert('✅ Connection request sent!')">
+        Connect
+    </button>
+
+    <a href="/matches">
+        <button type="button">Back to Matches</button>
+    </a>
+
+    <a href="/index">
+        <button type="button">Home</button>
+    </a>
+
+</section>
+<footer>
+
+    <p>© 2026 HackMeet | build Teams . Create ideas . Win Hackathons </p>
+
+</footer>
+
+</body>
+
+</html>
